@@ -2,7 +2,6 @@
 import asyncio
 import importlib.util
 import os
-import sqlite3
 import sys
 import tempfile
 import types
@@ -101,7 +100,7 @@ class MyTasksTests(unittest.TestCase):
         self.tempdir = tempfile.TemporaryDirectory()
         bot.DB_PATH = Path(self.tempdir.name) / "tasks.db"
         # Start with the old 3-column schema to test upgrades without lost tasks.
-        with sqlite3.connect(bot.DB_PATH) as db:
+        with bot.database() as db:
             db.execute("CREATE TABLE tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, title TEXT NOT NULL)")
             db.execute("INSERT INTO tasks (user_id,title) VALUES (42, 'existing task')")
         bot.init_database()
